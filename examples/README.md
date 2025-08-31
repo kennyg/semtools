@@ -6,7 +6,7 @@ This directory contains examples and workflows for using semtools effectively.
 
 ### Core Usage Guides
 
-- **[Using LMStudio Backend](using_lmstudio_backend.md)** - Complete guide to local, private document parsing
+- **[Using OpenAI-Compatible Backend](using_lmstudio_backend.md)** - Complete guide to local, private document parsing
 - **[Using with Coding Agents](use_with_coding_agents.md)** - Integration with Claude-Code and other AI assistants
 - **[Using with MCP](use_with_mcp.md)** - Model Context Protocol integration
 
@@ -22,9 +22,9 @@ This directory contains examples and workflows for using semtools effectively.
 
 **For privacy-focused users (recommended):**
 ```bash
-# Install LMStudio, load a model, start server
+# Install OpenAI-Compatible, load a model, start server
 # Create ~/.lmstudio_parse_config.json (see README for examples)
-parse documents/*.pdf --backend lmstudio
+parse documents/*.pdf --backend openai-compatible
 ```
 
 **For cloud processing:**
@@ -49,14 +49,14 @@ chmod +x examples/workflows/document_knowledge_base.sh
 
 ```bash
 # Parse and search in one command
-parse *.pdf --backend lmstudio | xargs -n 1 search "your topic"
+parse *.pdf --backend openai-compatible | xargs -n 1 search "your topic"
 
 # Build knowledge base from mixed document types
-parse documents/*.pdf documents/*.docx --backend lmstudio
+parse documents/*.pdf documents/*.docx --backend openai-compatible
 search "important topic" ~/.parse/lmstudio/*.md
 
 # Use with other Unix tools
-parse reports/*.pdf --backend lmstudio | xargs cat | grep -i "revenue" | search "quarterly"
+parse reports/*.pdf --backend openai-compatible | xargs cat | grep -i "revenue" | search "quarterly"
 ```
 
 ## 📖 Usage Recommendations
@@ -79,7 +79,7 @@ parse reports/*.pdf --backend lmstudio | xargs cat | grep -i "revenue" | search 
 - Use stricter distance thresholds (`--max-distance 0.3`)
 
 **Personal Documents:**
-- LMStudio backend for complete privacy
+- OpenAI-Compatible backend for complete privacy
 - Custom configs for your specific needs
 - Build persistent knowledge bases with workflow scripts
 
@@ -108,14 +108,14 @@ parse reports/*.pdf --backend lmstudio | xargs cat | grep -i "revenue" | search 
 
 ## 🆘 Troubleshooting
 
-**LMStudio Issues:**
+**OpenAI-Compatible Issues:**
 ```bash
 # Check if server is running
 curl http://localhost:1234/v1/models
 
 # Test with simple document
 echo "test content" > test.doc
-parse test.doc --backend lmstudio -v
+parse test.doc --backend openai-compatible -v
 ```
 
 **Search Quality:**

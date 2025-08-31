@@ -1,8 +1,8 @@
-# Using Semtools with LMStudio Backend
+# Using Semtools with OpenAI-Compatible Backend
 
 This guide demonstrates how to use the LMStudio backend for **completely local, private document parsing** with semtools.
 
-## Why Use LMStudio Backend?
+## Why Use OpenAI-Compatible Backend?
 
 ✅ **Complete Privacy** - Documents never leave your machine  
 ✅ **No API Costs** - Free after initial setup  
@@ -77,33 +77,33 @@ cargo install semtools
 
 ```bash
 # Parse a PDF with LMStudio
-parse document.pdf --backend lmstudio
+parse document.pdf --backend openai-compatible
 
 # Parse with verbose output to see progress
-parse document.pdf --backend lmstudio -v
+parse document.pdf --backend openai-compatible -v
 ```
 
 ### Parse Multiple Documents
 
 ```bash
 # Parse all PDFs in a directory
-parse docs/*.pdf --backend lmstudio
+parse docs/*.pdf --backend openai-compatible
 
 # Parse mixed document types
-parse *.pdf *.docx *.pptx --backend lmstudio
+parse *.pdf *.docx *.pptx --backend openai-compatible
 ```
 
 ### Complete Parse + Search Workflow
 
 ```bash
 # Parse documents and search for specific content
-parse reports/*.pdf --backend lmstudio | xargs -n 1 search "quarterly results"
+parse reports/*.pdf --backend openai-compatible | xargs -n 1 search "quarterly results"
 
 # Search with distance threshold for more precise results
-parse documents/*.docx --backend lmstudio | xargs -n 1 search "machine learning" --max-distance 0.4
+parse documents/*.docx --backend openai-compatible | xargs -n 1 search "machine learning" --max-distance 0.4
 
 # Chain with other Unix tools
-parse *.pdf --backend lmstudio | xargs cat | grep -i "revenue" | search "financial projections"
+parse *.pdf --backend openai-compatible | xargs cat | grep -i "revenue" | search "financial projections"
 ```
 
 ## Advanced Configuration
@@ -167,7 +167,7 @@ Different models may need different settings:
 ```bash
 # Parse academic papers and search for specific topics
 mkdir parsed_papers
-parse research_papers/*.pdf --backend lmstudio
+parse research_papers/*.pdf --backend openai-compatible
 search "neural networks" ~/.parse/lmstudio/*.md --max-distance 0.3 > neural_network_findings.txt
 search "methodology" ~/.parse/lmstudio/*.md --max-distance 0.4 > methodology_sections.txt
 ```
@@ -176,7 +176,7 @@ search "methodology" ~/.parse/lmstudio/*.md --max-distance 0.4 > methodology_sec
 
 ```bash
 # Parse contracts and search for key terms
-parse contracts/*.pdf --backend lmstudio -v
+parse contracts/*.pdf --backend openai-compatible -v
 search "liability" ~/.parse/lmstudio/*.md | grep -A 3 -B 3 "limitation"
 search "termination clause" ~/.parse/lmstudio/*.md --max-distance 0.2
 ```
@@ -185,7 +185,7 @@ search "termination clause" ~/.parse/lmstudio/*.md --max-distance 0.2
 
 ```bash
 # Parse technical manuals and create searchable knowledge base
-parse manuals/*.pdf technical_specs/*.docx --backend lmstudio
+parse manuals/*.pdf technical_specs/*.docx --backend openai-compatible
 echo "API endpoints" > search_terms.txt
 echo "configuration options" >> search_terms.txt
 echo "troubleshooting steps" >> search_terms.txt
@@ -201,7 +201,7 @@ done < search_terms.txt
 
 ```bash
 # Parse meeting minutes and quarterly reports
-parse meetings/*.docx reports/*.pdf --backend lmstudio
+parse meetings/*.docx reports/*.pdf --backend openai-compatible
 
 # Extract action items and decisions
 search "action item" ~/.parse/lmstudio/*.md > action_items.txt

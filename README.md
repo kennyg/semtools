@@ -4,20 +4,20 @@
 
 A collection of high-performance CLI tools for document processing and semantic search, built with Rust for speed and reliability.
 
-- **`parse`** - Parse documents (PDF, DOCX, etc.) using various backends (LlamaParse API or local LMStudio) into markdown format
+- **`parse`** - Parse documents (PDF, DOCX, etc.) using various backends (LlamaParse API or OpenAI-compatible APIs) into markdown format
 - **`search`** - Local semantic keyword search using multilingual embeddings with cosine similarity matching and per-line context matching
 
 **NOTE:** `parse` supports two backends:
 - **LlamaParse** (default): Cloud API backend. Get your API key today for free at [https://cloud.llamaindex.ai](https://cloud.llamaindex.ai)
-- **LMStudio**: Local backend using LMStudio for private, offline document parsing
+- **OpenAI-compatible**: Generic backend that works with OpenAI API, LMStudio, Ollama, and other compatible servers
 
 `search` remains local-only.
 
 ## Key Features
 
 - **Fast semantic search** using model2vec embeddings, without the burden of a vector database
-- **Multiple parsing backends**: Choose between cloud (LlamaParse) and local (LMStudio) processing
-- **Private document parsing**: LMStudio backend keeps your documents completely local
+- **Multiple parsing backends**: Choose between cloud (LlamaParse) and OpenAI-compatible APIs
+- **Private document parsing**: OpenAI-compatible backend works with local servers like LMStudio for privacy
 - **Reliable document parsing** with caching and error handling  
 - **Unix-friendly** design with proper stdin/stdout handling
 - **Configurable** distance thresholds and returned chunk sizes
@@ -30,7 +30,7 @@ Prerequisites:
 
 - [Rust + Cargo](https://www.rust-lang.org/tools/install)
 - For the `parse` tool with LlamaParse backend: LlamaIndex Cloud API key
-- For the `parse` tool with LMStudio backend: [LMStudio](https://lmstudio.ai) with a loaded model
+- For the `parse` tool with local processing: Optional - [LMStudio](https://lmstudio.ai), [Ollama](https://ollama.ai), or other OpenAI-compatible servers
 
 Install:
 
@@ -51,33 +51,33 @@ Basic Usage:
 # Parse some files (default: LlamaParse backend)
 parse my_dir/*.pdf
 
-# Parse with LMStudio backend (local)
-parse my_dir/*.pdf --backend lmstudio
+# Parse with OpenAI-compatible backend (works with LMStudio, Ollama, etc.)
+parse my_dir/*.pdf --backend openai-compatible
 
 # Search some (text-based) files
 search "some keywords" *.txt --max-distance 0.3 --n-lines 5
 
 # Combine parsing and search
-parse my_docs/*.pdf --backend lmstudio | xargs -n 1 search "API endpoints"
+parse my_docs/*.pdf --backend openai-compatible | xargs -n 1 search "API endpoints"
 ```
 
 Advanced Usage:
 
 ```bash
 # Combine with grep for exact-match pre-filtering and distance thresholding
-parse *.pdf --backend lmstudio | xargs cat | grep -i "error" | search "network error" --max-distance 0.3
+parse *.pdf --backend openai-compatible | xargs cat | grep -i "error" | search "network error" --max-distance 0.3
 
 # Pipeline with content search (note the 'cat')
-find . -name "*.md" | xargs parse --backend lmstudio | xargs -n 1 search "installation"
+find . -name "*.md" | xargs parse --backend openai-compatible | xargs -n 1 search "installation"
 
 # Combine with grep for filtering (grep could be before or after parse/search!)
-parse docs/*.pdf --backend lmstudio | xargs -n 1 search "API" | grep -A5 "authentication"
+parse docs/*.pdf --backend openai-compatible | xargs -n 1 search "API" | grep -A5 "authentication"
 
 # Save search results
-parse report.pdf --backend lmstudio | xargs cat | search "summary" > results.txt
+parse report.pdf --backend openai-compatible | xargs cat | search "summary" > results.txt
 
 # Use different backends for different use cases
-parse sensitive_docs/*.pdf --backend lmstudio  # Keep data local
+parse sensitive_docs/*.pdf --backend openai-compatible  # Keep data local
 parse public_docs/*.pdf --backend llama-parse  # Use cloud processing
 ```
 
@@ -160,16 +160,22 @@ Or just set via environment variable:
 export LLAMA_CLOUD_API_KEY="your_api_key_here"
 ```
 
-#### LMStudio Backend
+#### OpenAI-Compatible Backend
 
-The LMStudio backend requires a running LMStudio server with a loaded model.
+The OpenAI-compatible backend works with OpenAI API, LMStudio, Ollama, and other compatible servers.
 
-**Setup:**
+**Setup Options:**
+
+**For LMStudio (local):**
 1. Download and install [LMStudio](https://lmstudio.ai)
-2. Load a model (e.g., Llama, Mistral, Phi, etc.)
+2. Load a model (e.g., Llama, Mistral, Phi, vision models like Qwen2-VL)
 3. Start the local server (default port: 1234)
 
-The backend will look for a `~/.lmstudio_parse_config.json` file with the following options:
+**For OpenAI (cloud):**
+1. Get an OpenAI API key
+2. Configure base URL and model
+
+The backend will look for a `~/.openai_compatible_parse_config.json` file with the following options:
 
 ```json
 {
@@ -200,8 +206,8 @@ The backend will look for a `~/.lmstudio_parse_config.json` file with the follow
 
 You can also configure LMStudio backend via environment variables:
 ```bash
-export LMSTUDIO_BASE_URL="http://localhost:1234/v1"
-export LMSTUDIO_MODEL="your-model-name"
+export OPENAI_BASE_URL="http://localhost:1234/v1"
+export OPENAI_MODEL="your-model-name"
 ```
 
 **Smart Config Loading:**
