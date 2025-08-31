@@ -3,7 +3,8 @@ use clap::Parser;
 use std::path::Path;
 
 use semtools::{
-    LMStudioBackend, LMStudioConfig, LlamaParseBackend, LlamaParseConfig, ParseBackend,
+    LlamaParseBackend, LlamaParseConfig, 
+    OpenAICompatibleBackend, OpenAICompatibleConfig, ParseBackend,
 };
 
 #[derive(Parser, Debug)]
@@ -33,7 +34,7 @@ async fn main() -> Result<()> {
     // Get config file path based on backend
     let config_path = args.parse_config.unwrap_or_else(|| {
         let config_filename = match args.backend.as_str() {
-            "lmstudio" => ".lmstudio_parse_config.json",
+            "openai-compatible" | "openai" => ".openai_compatible_parse_config.json",
             _ => ".parse_config.json",
         };
         dirs::home_dir()
@@ -68,17 +69,17 @@ async fn main() -> Result<()> {
                 )))?;
             Box::new(LlamaParseBackend::new(config, args.verbose)?)
         }
-        "lmstudio" => {
-            let config = LMStudioConfig::from_config_file(&config_path)
+        "openai-compatible" | "openai" => {
+            let config = OpenAICompatibleConfig::from_config_file(&config_path)
                 .map_err(|e| anyhow::Error::msg(format!(
-                    "Failed to load LMStudio config: {}\n💡 Tip: Create {} or set LMSTUDIO_BASE_URL/LMSTUDIO_MODEL environment variables", 
+                    "Failed to load OpenAI-compatible config: {}\n💡 Tip: Create {} or set OPENAI_BASE_URL/OPENAI_MODEL/OPENAI_API_KEY environment variables", 
                     e, config_path
                 )))?;
-            Box::new(LMStudioBackend::new(config, args.verbose)?)
+            Box::new(OpenAICompatibleBackend::new(config, args.verbose)?)
         }
         _ => {
             eprintln!(
-                "Error: Unknown backend '{}'. Supported backends: llama-parse, lmstudio",
+                "Error: Unknown backend '{}'. Supported backends: llama-parse, openai-compatible (or openai)",
                 args.backend
             );
             std::process::exit(1);

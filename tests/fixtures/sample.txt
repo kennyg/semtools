@@ -1,0 +1,25 @@
+Sample Text Document
+=====================
+
+This is a sample text document for testing the semtools parse functionality.
+
+## Features to Test
+
+1. **Text parsing** - Basic text extraction
+2. **Markdown formatting** - Headers, lists, emphasis
+3. **Multi-line content** - Paragraphs and line breaks
+
+### Backend Compatibility
+
+This document should work with all three backends:
+- LlamaParse (cloud-based)
+- LMStudio (local server) 
+- OpenAI-compatible (generic API)
+
+### Content for Vision Models
+
+When testing with vision-language models, this text content provides a good baseline for document understanding and parsing accuracy.
+
+---
+
+*End of sample document*

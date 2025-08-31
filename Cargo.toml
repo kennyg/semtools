@@ -1,7 +1,7 @@
 [package]
 name = "semtools"
 version = "1.1.1"
-edition = "2024"
+edition = "2021"
 license = "MIT"
 description = "Semantic search and document parsing tools for the command line"
 repository = "https://github.com/run-llama/semtools"

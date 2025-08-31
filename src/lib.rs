@@ -5,5 +5,6 @@ pub mod parse;
 
 #[cfg(feature = "parse")]
 pub use parse::{
-    JobError, LMStudioBackend, LMStudioConfig, LlamaParseBackend, LlamaParseConfig, ParseBackend,
+    JobError, LlamaParseBackend, LlamaParseConfig, 
+    OpenAICompatibleBackend, OpenAICompatibleConfig, ParseBackend,
 };

@@ -4,10 +4,10 @@ pub mod cache;
 pub mod client;
 pub mod config;
 pub mod error;
-pub mod lmstudio_backend;
+pub mod openai_compatible_backend;
 
 pub use backend::LlamaParseBackend;
 pub use backend_trait::ParseBackend;
 pub use config::LlamaParseConfig;
 pub use error::JobError;
-pub use lmstudio_backend::{LMStudioBackend, LMStudioConfig};
+pub use openai_compatible_backend::{OpenAICompatibleBackend, OpenAICompatibleConfig};
